@@ -1,0 +1,117 @@
+/* Squarespace-inspired dark editorial tokens + NexCrownBrick amber accents */
+:root {
+  --bg-obsidian: #0b0c0e;
+  --bg-surface: #121418;
+  --bg-elevated: #191c22;
+  --ink-primary: #f7f7f5;
+  --ink-secondary: #b7bcc6;
+  --ink-muted: #848b99;
+  --line-hairline: rgba(247, 247, 245, 0.14);
+  --accent-amber: #d97706;
+  --accent-gold: #f59e0b;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-obsidian);
+  color: var(--ink-primary);
+}
+
+body.ncb-dark-editorial {
+  background-color: var(--bg-obsidian);
+  color: var(--ink-primary);
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Header */
+.ncb-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(11, 12, 14, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line-hairline);
+}
+
+/* Static editorial background layers */
+.ncb-hero-backdrop {
+  position: relative;
+  background-color: var(--bg-obsidian);
+  overflow: hidden;
+}
+
+.ncb-hero-backdrop::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to bottom, rgba(11, 12, 14, 0.72), rgba(11, 12, 14, 0.94)),
+    url("https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1600&q=80");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  filter: saturate(0.55) contrast(1.06);
+  pointer-events: none;
+}
+
+.ncb-band-backdrop {
+  position: relative;
+  background-color: var(--bg-surface);
+  overflow: hidden;
+}
+
+.ncb-band-backdrop::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(180deg, rgba(11, 12, 14, 0.92) 0%, rgba(18, 20, 24, 0.96) 100%),
+    url("https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1600&q=80");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+/* Squarespace-style hairline cards & buttons */
+.ncb-card {
+  background: rgba(25, 28, 34, 0.88);
+  border: 1px solid var(--line-hairline);
+  transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.ncb-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(245, 158, 11, 0.55);
+  background: rgba(29, 33, 40, 0.96);
+}
+
+.ncb-btn-outline {
+  border: 1px solid var(--ink-primary);
+  color: var(--ink-primary);
+  background: transparent;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.ncb-btn-outline:hover {
+  background: var(--ink-primary);
+  color: var(--bg-obsidian);
+}
+
+.ncb-btn-accent {
+  background: var(--accent-gold);
+  color: var(--bg-obsidian);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.ncb-btn-accent:hover {
+  background: #fbbf24;
+}
+
+.ncb-modal-backdrop {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
