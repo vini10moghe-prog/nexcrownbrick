@@ -1,25 +1,24 @@
-/* Squarespace-inspired dark editorial tokens + NexCrownBrick amber accents */
 :root {
-  --bg-obsidian: #0b0c0e;
-  --bg-surface: #121418;
-  --bg-elevated: #191c22;
-  --ink-primary: #f7f7f5;
-  --ink-secondary: #b7bcc6;
-  --ink-muted: #848b99;
-  --line-hairline: rgba(247, 247, 245, 0.14);
-  --accent-amber: #d97706;
-  --accent-gold: #f59e0b;
+  --bg-beige: #F5F5DC;
+  --bg-surface: #ECECD0;
+  --bg-card: #FAF9E8;
+  --brand-navy: #142B3E;
+  --brand-gold: #B3A36F;
+  --brand-gold-dark: #9B8A56;
+  --ink-body: #3E5560;
+  --ink-muted: #657C87;
+  --line-soft: rgba(20, 43, 62, 0.16);
 }
 
 html {
   scroll-behavior: smooth;
-  background-color: var(--bg-obsidian);
-  color: var(--ink-primary);
+  background-color: var(--bg-beige);
+  color: var(--brand-navy);
 }
 
-body.ncb-dark-editorial {
-  background-color: var(--bg-obsidian);
-  color: var(--ink-primary);
+body.ncb-theme {
+  background-color: var(--bg-beige);
+  color: var(--brand-navy);
   font-family: "Inter", system-ui, -apple-system, sans-serif;
   overflow-x: hidden;
 }
@@ -29,89 +28,245 @@ body.ncb-dark-editorial {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(11, 12, 14, 0.88);
+  background: rgba(245, 245, 220, 0.92);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--line-hairline);
+  border-bottom: 1px solid var(--line-soft);
 }
 
-/* Static editorial background layers */
+/* Brand wordmark */
+.ncb-brand-text {
+  color: var(--brand-navy);
+}
+.ncb-brand-crown {
+  color: var(--brand-gold);
+}
+
+/* Hero video + Option C directional beige scrim */
 .ncb-hero-backdrop {
   position: relative;
-  background-color: var(--bg-obsidian);
+  background-color: var(--bg-beige);
   overflow: hidden;
 }
-
-.ncb-hero-backdrop::before {
-  content: "";
+.ncb-hero-video {
   position: absolute;
   inset: 0;
-  background-image:
-    linear-gradient(to bottom, rgba(11, 12, 14, 0.72), rgba(11, 12, 14, 0.94)),
-    url("https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1600&q=80");
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  filter: saturate(0.55) contrast(1.06);
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.85) contrast(1.05);
   pointer-events: none;
 }
 
+.ncb-hero-scrim {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(245, 245, 220, 0.58) 0%,
+    rgba(245, 245, 220, 0.28) 65%,
+    rgba(245, 245, 220, 0.22) 100%
+  );
+  pointer-events: none;
+}
+
+#top h1,
+#top p {
+  text-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ncb-hero-video {
+    display: none;
+  }
+}
+
+/* Services band backdrop image */
 .ncb-band-backdrop {
   position: relative;
   background-color: var(--bg-surface);
   overflow: hidden;
 }
-
 .ncb-band-backdrop::before {
   content: "";
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(180deg, rgba(11, 12, 14, 0.92) 0%, rgba(18, 20, 24, 0.96) 100%),
+    linear-gradient(180deg, rgba(236, 236, 208, 0.93) 0%, rgba(245, 245, 220, 0.96) 100%),
     url("https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1600&q=80");
   background-size: cover;
   background-position: center;
-  background-repeat: no-repeat;
-  opacity: 0.35;
+  opacity: 0.42;
   pointer-events: none;
 }
 
-/* Squarespace-style hairline cards & buttons */
+/* Contact band subtle backdrop image */
+.ncb-contact-backdrop {
+  position: relative;
+  background-color: var(--bg-beige);
+  overflow: hidden;
+}
+.ncb-contact-backdrop::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(180deg, rgba(245, 245, 220, 0.96) 0%, rgba(245, 245, 220, 0.98) 100%),
+    url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1600&q=80");
+  background-size: cover;
+  background-position: center;
+  opacity: 0.16;
+  pointer-events: none;
+}
+
+/* Elevated Cards */
 .ncb-card {
-  background: rgba(25, 28, 34, 0.88);
-  border: 1px solid var(--line-hairline);
-  transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+  position: relative;
+  background: rgba(250, 249, 232, 0.94);
+  border: 1px solid rgba(20, 43, 62, 0.14);
+  border-top: 3px solid var(--brand-gold);
+  box-shadow: 0 8px 24px -16px rgba(20, 43, 62, 0.28);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
 }
-
 .ncb-card:hover {
-  transform: translateY(-3px);
-  border-color: rgba(245, 158, 11, 0.55);
-  background: rgba(29, 33, 40, 0.96);
+  transform: translateY(-4px);
+  background: #FFFFFF;
+  border-color: var(--brand-gold);
+  box-shadow: 0 18px 34px -18px rgba(20, 43, 62, 0.35);
 }
 
-.ncb-btn-outline {
-  border: 1px solid var(--ink-primary);
-  color: var(--ink-primary);
-  background: transparent;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-}
-
-.ncb-btn-outline:hover {
-  background: var(--ink-primary);
-  color: var(--bg-obsidian);
-}
-
+/* Buttons */
 .ncb-btn-accent {
-  background: var(--accent-gold);
-  color: var(--bg-obsidian);
+  background-color: var(--brand-navy);
+  color: var(--bg-beige);
   transition: background-color 0.2s ease, transform 0.2s ease;
 }
-
 .ncb-btn-accent:hover {
-  background: #fbbf24;
+  background-color: #1C3C56;
+  transform: translateY(-1px);
+}
+.ncb-btn-outline {
+  border: 1.5px solid var(--brand-navy);
+  color: var(--brand-navy);
+  background: rgba(245, 245, 220, 0.78);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.ncb-btn-outline:hover {
+  background-color: var(--brand-navy);
+  color: var(--bg-beige);
 }
 
-.ncb-modal-backdrop {
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+/* Social pills */
+.ncb-social-btn {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.5rem;
+  background-color: var(--brand-navy);
+  color: var(--bg-beige);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+.ncb-social-btn:hover {
+  background-color: var(--brand-gold-dark);
+  transform: translateY(-2px);
+}
+
+/* Floating "Talk to an expert" pill (WhatsApp + Call) */
+.ncb-whatsapp-float {
+  position: fixed !important;
+  right: 1.25rem !important;
+  left: auto !important;
+  bottom: 1.25rem !important;
+  z-index: 60 !important;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 9999px;
+  background-color: #25D366 !important;
+  color: #FFFFFF !important;
+  border: 2px solid #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 12px 28px rgba(20, 43, 62, 0.28);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ncb-whatsapp-float:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 16px 34px rgba(20, 43, 62, 0.35);
+}
+
+
+/* Horizontal infinite card strip ("Your Home, Your Way") */
+.ncb-marquee {
+  position: relative;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
+}
+
+.ncb-marquee-track {
+  display: flex;
+  gap: 1.25rem;
+  width: max-content;
+  animation: ncb-scroll-loop 34s linear infinite;
+}
+
+.ncb-marquee:hover .ncb-marquee-track {
+  animation-play-state: paused;
+}
+
+.ncb-marquee-card {
+  position: relative;
+  flex: 0 0 16.5rem;
+  height: 11.25rem;
+  border-radius: 1rem;
+  overflow: hidden;
+  border: 1px solid rgba(20, 43, 62, 0.16);
+  background: var(--bg-card);
+  box-shadow: 0 10px 24px -18px rgba(20, 43, 62, 0.4);
+}
+
+.ncb-marquee-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ncb-marquee-pill {
+  position: absolute;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  padding: 0.45rem 0.75rem;
+  border-radius: 0.65rem;
+  background: rgba(250, 249, 232, 0.96);
+  border: 1px solid rgba(179, 163, 111, 0.55);
+  color: var(--brand-navy);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@keyframes ncb-scroll-loop {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ncb-marquee-track {
+    animation: none;
+    flex-wrap: wrap;
+    width: auto;
+  }
 }
