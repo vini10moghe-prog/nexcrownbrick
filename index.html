@@ -432,7 +432,7 @@
 
   <!-- ===================== MINIMAL SINGLE-LINE FOOTER  ===================== -->
   <footer class="bg-[#ECECD0] border-t-2 border-[#142B3E] pt-6 pb-20 md:pb-6">
-    <div class="w-full px-4 sm:px-8 lg:px-12 flex flex-col md:flex-row items-center justify-between gap-5">
+    <div class="w-full px-4 sm:px-8 lg:px-12 md:pr-24 lg:pr-28 flex flex-col md:flex-row items-center justify-between gap-5">
       <!-- Left: Logo + Brand + Copyright -->
       <a href="#top" class="inline-flex items-center gap-3 shrink-0">
         <img
@@ -469,7 +469,7 @@
       <a href="#privacy" data-legal="privacy" class="hover:text-[#9B8A56] transition-colors">Privacy</a>
       <a href="#terms" data-legal="terms" class="hover:text-[#9B8A56] transition-colors">Terms &amp; Conditions</a>
       <a href="#cookies" data-legal="cookies" class="hover:text-[#9B8A56] transition-colors">Cookies</a>
-      <a href="#contact" data-scroll="contact" class="hover:text-[#9B8A56] transition-colors">Contact</a>
+      <a href="#contact" data-legal="contact" class="hover:text-[#9B8A56] transition-colors">Contact</a>
     </nav>
     </div>
   </footer>
@@ -488,7 +488,8 @@
   </a>
 
   <script>
-  document.getElementById('year').textContent = new Date().getFullYear();
+  const yearEl = document.getElementById('year');
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
 
   if (window.location.hash) {
     history.replaceState(null, '', window.location.pathname + window.location.search);
@@ -499,44 +500,15 @@
   const legalTitle = document.getElementById('spa-legal-title');
   const legalBody = document.getElementById('spa-legal-body');
 
-  const legalPages = {
-    privacy: {
-      title: 'Privacy Policy',
-      html: `
-        <section><h2 class="text-lg font-bold text-[#142B3E]">1. Information We Collect</h2><p class="mt-2">When you contact NexCrownBrick regarding property mandates across Karnataka or the UAE, we may collect your name, phone number, email address, property preferences, and budget details.</p></section>
-        <section><h2 class="text-lg font-bold text-[#142B3E]">2. How We Use Your Information</h2><p class="mt-2">We use your details strictly to respond to inquiries, shortlist properties, coordinate viewings, and support RERA, DLD, or Ejari documentation workflows.</p></section>
-        <section><h2 class="text-lg font-bold text-[#142B3E]">3. Data Sharing &amp; Confidentiality</h2><p class="mt-2">We do not sell your personal information. Details are shared only with authorized parties needed to advance your transaction.</p></section>
-        <section>
-          <h2 class="text-lg font-bold text-[#142B3E]">4. Contact Us</h2>
-          <p class="mt-2">If you have any questions or suggestions about our Privacy Policy, do not hesitate to contact us.</p>
-          <ul class="mt-3 space-y-2 text-sm sm:text-base">
-            <li><strong class="text-[#142B3E]">Ranjan Ganapathy:</strong> <a href="mailto:ranjan.ganapathy@nexcrownbrick.com" class="font-semibold text-[#142B3E] underline hover:text-[#9B8A56]">ranjan.ganapathy@nexcrownbrick.com</a> · <a href="tel:+917022751317" class="font-semibold text-[#142B3E] underline hover:text-[#9B8A56]">+91-7022751317</a></li>
-            <li><strong class="text-[#142B3E]">Alwyn Mervine D’Almeida:</strong> <a href="mailto:alwyn.almeida@nexcrownbrick.com" class="font-semibold text-[#142B3E] underline hover:text-[#9B8A56]">alwyn.almeida@nexcrownbrick.com</a> · <a href="tel:+917204400002" class="font-semibold text-[#142B3E] underline hover:text-[#9B8A56]">+91 7204400002</a></li>
-          </ul>
-        </section>
-      `
-    },
-    terms: {
-      title: 'Terms & Conditions',
-      html: `
-        <section><h2 class="text-lg font-bold text-[#142B3E]">1. Advisory Scope</h2><p class="mt-2">NexCrownBrick provides real estate advisory, brokerage coordination, and transaction support across Karnataka, India, and the United Arab Emirates.</p></section>
-        <section><h2 class="text-lg font-bold text-[#142B3E]">2. Property Availability &amp; Pricing</h2><p class="mt-2">Availability, payment plans, yields, and project specifications are subject to change without notice. Final terms are governed by the executed sale, lease, or MOU agreement.</p></section>
-        <section><h2 class="text-lg font-bold text-[#142B3E]">3. Legal &amp; Compliance Verification</h2><p class="mt-2">Clients are encouraged to review final contracts independently prior to execution.</p></section>
-      `
-    },
-    cookies: {
-      title: 'Cookie Policy',
-      html: `
-        <section><h2 class="text-lg font-bold text-[#142B3E]">1. What Are Cookies?</h2><p class="mt-2">Cookies are small text files stored in your browser to help pages load smoothly and remember basic preferences.</p></section>
-        <section><h2 class="text-lg font-bold text-[#142B3E]">2. How NexCrownBrick Uses Cookies</h2><p class="mt-2">Our website may use essential and analytics technologies (such as Google Tag Manager / GA4 when enabled) to understand site traffic and improve service.</p></section>
-        <section><h2 class="text-lg font-bold text-[#142B3E]">3. Managing Cookies</h2><p class="mt-2">You can view, block, or delete cookies at any time through your browser settings.</p></section>
-      `
-    }
+  const legalFiles = {
+    privacy: { file: 'privacy.html', title: 'Privacy Policy' },
+    terms: { file: 'terms.html', title: 'Terms & Conditions' },
+    cookies: { file: 'cookies.html', title: 'Cookie Policy' }
   };
 
   function showHome(targetId) {
-    legalView.classList.add('hidden');
-    homeView.classList.remove('hidden');
+    if (legalView) legalView.classList.add('hidden');
+    if (homeView) homeView.classList.remove('hidden');
     if (targetId && targetId !== 'top') {
       const el = document.getElementById(targetId);
       if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -545,26 +517,53 @@
     }
   }
 
-  document.addEventListener('click', (e) => {
-    const link = e.target.closest('a[href^="#"], a[data-legal]');
-    if (!link) return;
-    e.preventDefault();
+  async function loadLegalPage(legalKey) {
+  const entry = legalFiles[legalKey];
+  if (!entry || !legalView || !homeView || !legalTitle || !legalBody) return;
 
-    const legalKey = link.getAttribute('data-legal');
-    if (legalKey && legalPages[legalKey]) {
-      legalTitle.textContent = legalPages[legalKey].title;
-      legalBody.innerHTML = legalPages[legalKey].html;
+  try {
+      const res = await fetch(entry.file);
+      const htmlText = await res.text();
+      const doc = new DOMParser().parseFromString(htmlText, 'text/html');
+      const mainEl = doc.querySelector('main');
+
+      if (mainEl) {
+        // Remove duplicate Back link, H1 title, and "Last updated" line from the fetched file
+        mainEl.querySelector('a, button')?.remove();
+        mainEl.querySelector('h1')?.remove();
+        mainEl.querySelector('p')?.remove();
+      }
+
+      legalTitle.textContent = entry.title;
+      legalBody.innerHTML = mainEl ? mainEl.innerHTML : doc.body.innerHTML;
       homeView.classList.add('hidden');
       legalView.classList.remove('hidden');
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    } catch (err) {
+      window.location.href = entry.file;
+    }
+  }
+
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('a[href^="#"], a[data-legal], button#spa-back-home');
+    if (!link) return;
+    e.preventDefault();
+
+    if (link.id === 'spa-back-home') {
+      showHome('top');
       return;
     }
 
-    const targetId = link.getAttribute('data-scroll') || link.getAttribute('href').slice(1);
+    const legalKey = link.getAttribute('data-legal');
+    if (legalKey && legalFiles[legalKey]) {
+      loadLegalPage(legalKey);
+      return;
+    }
+
+    const href = link.getAttribute('href') || '';
+    const targetId = link.getAttribute('data-scroll') || (href.startsWith('#') ? href.slice(1) : 'top');
     showHome(targetId);
   });
-
-  document.getElementById('spa-back-home').addEventListener('click', () => showHome('top'));
 </script>
 
 </body>
