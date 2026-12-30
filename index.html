@@ -111,7 +111,7 @@
   <!-- ===================== ABOUT SECTION ===================== -->
   <section id="about" class="bg-[#ECECD0] border-b border-[#142B3E]/15 py-14 sm:py-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
         <div class="lg:col-span-7">
           <p class="text-xs font-semibold uppercase tracking-[0.22em] text-[#9B8A56]">About Us</p>
           <h2 class="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#142B3E]">
@@ -123,7 +123,8 @@
         </div>
 
         <div class="lg:col-span-5 lg:border-l lg:border-[#142B3E]/15 lg:pl-10 space-y-6">
-          <div class="grid grid-cols-3 gap-4 sm:gap-6">
+          <div class="lg:col-span-5 flex flex-col justify-center h-full">
+            <div class="grid grid-cols-3 gap-4 sm:gap-6">
             <div>
               <p class="text-lg sm:text-xl font-extrabold text-[#142B3E]">Karnataka</p>
               <p class="text-xs text-[#657C87] mt-1 leading-snug">RERA-aligned mandates</p>
@@ -136,18 +137,8 @@
               <p class="text-lg sm:text-xl font-extrabold text-[#142B3E]">End-to-End</p>
               <p class="text-xs text-[#657C87] mt-1 leading-snug">Advisory to legal close</p>
             </div>
+            </div>
           </div>
-
-          <!-- Accreditations & Credentials Strip -->
-          <div class="pt-5 border-t border-[#142B3E]/15 flex flex-wrap items-center gap-3">
-            <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#FAF9E8] border border-[#142B3E]/20 text-[11px] font-bold uppercase tracking-wider text-[#142B3E]">
-              <span class="w-2 h-2 rounded-full bg-[#0F766E]"></span>
-              CREA(I) Approved
-            </span>
-            <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#FAF9E8] border border-[#B3A36F]/70 text-[11px] font-bold uppercase tracking-wider text-[#142B3E]">
-              <span class="w-2 h-2 rounded-full bg-[#B3A36F]"></span>
-              RERA Registered
-            </span>
           </div>
         </div>
       </div>
@@ -240,7 +231,6 @@
           <div>
             <div class="flex items-center justify-between gap-4 mb-4">
               <h3 class="text-xl font-bold text-[#142B3E]">New Purchases</h3>
-              <span class="text-xs uppercase tracking-widest text-[#B3A36F] font-bold">01</span>
             </div>
             <p class="text-sm text-[#3E5560] leading-relaxed">
               <strong class="text-[#142B3E]">What it is:</strong> Guided acquisition of primary residential apartments, villas, off-plan launches, and commercial assets from vetted developers in Karnataka and UAE.
@@ -258,7 +248,6 @@
           <div>
             <div class="flex items-center justify-between gap-4 mb-4">
               <h3 class="text-xl font-bold text-[#142B3E]">Rentals</h3>
-              <span class="text-xs uppercase tracking-widest text-[#B3A36F] font-bold">02</span>
             </div>
             <p class="text-sm text-[#3E5560] leading-relaxed">
               <strong class="text-[#142B3E]">What it is:</strong> End-to-end leasing solutions for landlords seeking dependable occupancy and tenants looking for move-in-ready homes or offices.
@@ -276,7 +265,6 @@
           <div>
             <div class="flex items-center justify-between gap-4 mb-4">
               <h3 class="text-xl font-bold text-[#142B3E]">Resales</h3>
-              <span class="text-xs uppercase tracking-widest text-[#B3A36F] font-bold">03</span>
             </div>
             <p class="text-sm text-[#3E5560] leading-relaxed">
               <strong class="text-[#142B3E]">What it is:</strong> Structured exit and acquisition support for pre-owned properties, portfolio rebalancing, and secondary-market transfers.
@@ -294,7 +282,6 @@
           <div>
             <div class="flex items-center justify-between gap-4 mb-4">
               <h3 class="text-xl font-bold text-[#142B3E]">End-to-End Legal Agreements</h3>
-              <span class="text-xs uppercase tracking-widest text-[#B3A36F] font-bold">04</span>
             </div>
             <p class="text-sm text-[#3E5560] leading-relaxed">
               <strong class="text-[#142B3E]">What it is:</strong> Comprehensive drafting, review, and execution support for sale deeds, MOUs, tenancy contracts, POA documentation, and escrow-aligned terms.
@@ -312,7 +299,6 @@
           <div>
             <div class="flex items-center justify-between gap-4 mb-4">
               <h3 class="text-xl font-bold text-[#142B3E]">Investments</h3>
-              <span class="text-xs uppercase tracking-widest text-[#B3A36F] font-bold">05</span>
             </div>
             <p class="text-sm text-[#3E5560] leading-relaxed">
               <strong class="text-[#142B3E]">What it is:</strong> Curated real estate investment sourcing for domestic and cross-border buyers targeting rental yield, capital appreciation, or commercial cash flow across Karnataka and UAE.
@@ -384,7 +370,7 @@
         </p>
       </div>
 
-  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
         <!-- Left Card: Ranjan Ganapathy -->
         <div class="lg:col-span-4 lg:h-[320px] rounded-xl overflow-hidden border border-[#142B3E] shadow-sm bg-[#FAF9E8] flex flex-col">
           <div class="bg-[#142B3E] px-6 py-2.5 shrink-0">
@@ -501,6 +487,37 @@
             </div>
           </div>
         </div>
+      </div>
+
+      <!-- Affiliations & Memberships Bar-->
+      <div class="mt-8 flex items-center gap-2 sm:gap-2">
+        <div class="h-px flex-1 bg-[#B3A36F]/60"></div>
+
+        <div class="flex flex-wrap items-center justify-center gap-x-1 gap-y-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#3E5560]">
+          <span class="text-[#9B8A56] font-bold">Affiliations &amp; Memberships:</span>
+
+          <div class="inline-flex items-center gap-1">
+            <img
+              src="assets/logo/crea-logo.png"
+              alt="CREA Logo"
+              class="h-6 w-auto object-contain shrink-0 mix-blend-multiply"
+            />
+            <span class="text-[#142B3E]">Member of CREA</span>
+          </div>
+
+          <span class="hidden sm:inline text-[#B3A36F]" aria-hidden="true">•</span>
+
+          <div class="inline-flex items-center gap-1">
+            <img
+              src="assets/logo/nar-logo.png"
+              alt="NAR Logo"
+              class="h-6 w-auto object-contain shrink-0 mix-blend-multiply"
+            />
+            <span class="text-[#142B3E]">Member of NAR</span>
+          </div>
+        </div>
+
+        <div class="h-px flex-1 bg-[#B3A36F]/40"></div>
       </div>
     </div>
   </section>
