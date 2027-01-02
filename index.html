@@ -74,12 +74,36 @@
 
     <div class="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 sm:py-32">
       <div class="max-w-6xl mx-auto text-center">
-        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FAF9E8]/85 border border-[#B3A36F]/70 text-xs font-bold uppercase tracking-[0.18em] text-[#142B3E] mb-6">
-          <span class="w-1.5 h-1.5 rounded-full bg-[#B3A36F]"></span>
-          Karnataka
-          <span class="w-1.5 h-1.5 rounded-full bg-[#B3A36F]"></span>
-          UAE
+        <span class="inline-flex flex-wrap items-center gap-x-2.5 gap-y-1 rounded-full border border-[#B3A36F]/70 bg-[#FAF9E8]/85 px-3.5 py-1.5 text-xs text-[#142B3E] mb-6">
+        <!-- India / Karnataka -->
+        <span class="inline-flex items-center gap-1.5">
+          <svg class="h-3.5 w-5 shrink-0 rounded-[2px] ring-1 ring-black/10" viewBox="0 0 36 24" aria-hidden="true">
+            <rect width="36" height="8" fill="#FF9933" />
+            <rect y="8" width="36" height="8" fill="#FFFFFF" />
+            <rect y="16" width="36" height="8" fill="#138808" />
+            <circle cx="18" cy="12" r="2.6" fill="none" stroke="#000080" stroke-width="0.9" />
+            <circle cx="18" cy="12" r="0.6" fill="#000080" />
+          </svg>
+         <span>
+          <span class="font-bold tracking-normal">KARNATAKA</span>
+          <span class="ml-0.5 text-[11px] font-medium text-[#142B3E]/65">(India)</span>
         </span>
+        </span>
+
+        <!-- Vertical Divider -->
+        <span class="h-3.5 w-px bg-[#B3A36F]/70" aria-hidden="true"></span>
+
+        <!-- UAE -->
+        <span class="inline-flex items-center gap-1.5">
+          <svg class="h-3.5 w-5 shrink-0 rounded-[2px] ring-1 ring-black/10" viewBox="0 0 36 24" aria-hidden="true">
+            <rect x="9" y="0" width="27" height="8" fill="#00732F" />
+            <rect x="9" y="8" width="27" height="8" fill="#FFFFFF" />
+            <rect x="9" y="16" width="27" height="8" fill="#000000" />
+            <rect x="0" y="0" width="9" height="24" fill="#FF0000" />
+          </svg>
+          <span class="font-bold tracking-[0.06em]">UAE</span>
+        </span>
+      </span>
         <h1 class="text-4xl sm:text-5xl lg:text-[3.4rem] font-extrabold tracking-tight leading-tight text-[#142B3E]">
           Where Property Meets Legal Clarity.
         </h1>
@@ -345,6 +369,117 @@
             Asset Management
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="developers" class="bg-[#ECECD0] border-b border-[#142B3E]/15 py-14 sm:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Left-Aligned Section Heading & Statement -->
+      <div class="max-w-2xl mb-12">
+        <p class="text-xs font-semibold uppercase tracking-[0.22em] text-[#9B8A56]">Strategic Network</p>
+        <h2 class="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#142B3E]">
+          Our Developer Partners
+        </h2>
+        <p class="mt-4 text-sm sm:text-base text-[#3E5560] leading-relaxed">
+          Connecting investors and homebuyers with trusted, RERA-registered and internationally acclaimed real estate developers across Karnataka and the UAE.
+        </p>
+      </div>
+
+      <!-- Row 1: Karnataka (India) -->
+      <div class="mb-12">
+        <!-- Centered Title on Horizontal Line -->
+        <div class="flex items-center gap-4 mb-6">
+          <span class="h-px flex-1 bg-[#142B3E]/15" aria-hidden="true"></span>
+          <span class="inline-flex items-center gap-1.5 rounded-full border border-[#B3A36F]/70 bg-[#FAF9E8]/85 px-4 py-1.5 text-xs text-[#142B3E]">
+            <svg class="h-3.5 w-5 shrink-0 rounded-[2px] ring-1 ring-black/10" viewBox="0 0 36 24" aria-hidden="true">
+              <rect width="36" height="8" fill="#FF9933" />
+              <rect y="8" width="36" height="8" fill="#FFFFFF" />
+              <rect y="16" width="36" height="8" fill="#138808" />
+              <circle cx="18" cy="12" r="2.6" fill="none" stroke="#000080" stroke-width="0.9" />
+              <circle cx="18" cy="12" r="0.6" fill="#000080" />
+            </svg>
+            <span>
+              <span class="font-bold tracking-normal">KARNATAKA</span>
+              <span class="ml-0.5 text-[11px] font-medium text-[#142B3E]/65">(India)</span>
+            </span>
+          </span>
+          <span class="h-px flex-1 bg-[#142B3E]/15" aria-hidden="true"></span>
+        </div>
+
+        <!-- Karnataka Developer Logo Grid -->
+        <div class="relative flex items-center gap-2 sm:gap-4">
+          <!-- Previous Button -->
+          <button
+            type="button"
+            onclick="stepCarousel('karnataka-carousel', -1)"
+            aria-label="Previous developers"
+            class="shrink-0 flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full border border-[#B3A36F]/70 bg-[#FAF9E8] text-[#142B3E] shadow-sm transition hover:bg-[#142B3E] hover:text-[#FAF9E8] cursor-pointer"
+          >
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
+
+          <!-- Scrollable Logo Track -->
+          <div
+            id="karnataka-carousel"
+            class="flex flex-1 items-center gap-x-8 sm:gap-x-10 overflow-x-auto scroll-smooth py-4 px-2 transition-all duration-300 ease-out [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          >
+            <img src="assets/developers/prestige.png" alt="Prestige Group" class="shrink-0 h-16 sm:h-20 w-auto max-w-[160px] object-contain transition duration-300 hover:scale-105" />
+            <img src="assets/developers/nambiar.png" alt="Nambiar Builders" class="shrink-0 h-16 sm:h-20 w-auto max-w-[160px] object-contain transition duration-300 hover:scale-105" />
+            <img src="assets/developers/sattva.png" alt="Sattva Group" class="shrink-0 h-16 sm:h-20 w-auto max-w-[160px] object-contain transition duration-300 hover:scale-105" />
+           <img src="assets/developers/sobha.png" alt="Sobha" class="shrink-0 h-16 sm:h-20 w-auto max-w-[160px] object-contain transition duration-300 hover:scale-105" />
+            <img src="assets/developers/puravankara.png" alt="Puravankara" class="shrink-0 h-16 sm:h-20 w-auto max-w-[160px] object-contain transition duration-300 hover:scale-105" />
+            <img src="assets/developers/lodha.png" alt="Lodha Group" class="h-11 sm:h-12 w-auto max-w-[140px] object-contain transition duration-300 hover:scale-105" />
+            <img src="assets/developers/mana.png" alt="Mana Group" class="h-11 sm:h-12 w-auto max-w-[140px] object-contain transition duration-300 hover:scale-105" />
+            <img src="assets/developers/assetz.png" alt="Assetz Group" class="h-11 sm:h-12 w-auto max-w-[140px] object-contain transition duration-300 hover:scale-105" />
+            <img src="assets/developers/godrej.png" alt="Godrej Properties" class="h-11 sm:h-12 w-auto max-w-[140px] object-contain transition duration-300 hover:scale-105" />
+            <img src="assets/developers/modern.png" alt="Modern Spaaces Group" class="shrink-0 h-16 sm:h-20 w-auto max-w-[160px] object-contain transition duration-300 hover:scale-105" />
+            <img src="assets/developers/dsr.png" alt="DSR Group" class="h-11 sm:h-12 w-auto max-w-[140px] object-contain transition duration-300 hover:scale-105" />
+            <img src="assets/developers/navami.png" alt="Navami Group" class="shrink-0 h-16 sm:h-20 w-auto max-w-[160px] object-contain transition duration-300 hover:scale-105" />
+            <img src="assets/developers/nikko.png" alt="Nikko Group" class="h-11 sm:h-12 w-auto max-w-[140px] object-contain transition duration-300 hover:scale-105" />
+            <img src="assets/developers/ssr.png" alt="SSR Group" class="shrink-0 h-16 sm:h-20 w-auto max-w-[160px] object-contain transition duration-300 hover:scale-105" />
+          </div>
+
+          <!-- Next Button -->
+          <button
+            type="button"
+            onclick="stepCarousel('karnataka-carousel', 1)"
+            aria-label="Next developers"
+            class="shrink-0 flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full border border-[#B3A36F]/70 bg-[#FAF9E8] text-[#142B3E] shadow-sm transition hover:bg-[#142B3E] hover:text-[#FAF9E8] cursor-pointer"
+          >
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+
+      <!-- Row 2: UAE -->
+      <div>
+        <!-- Centered Title on Horizontal Line -->
+        <div class="flex items-center gap-4 mb-6">
+          <span class="h-px flex-1 bg-[#142B3E]/15" aria-hidden="true"></span>
+          <span class="inline-flex items-center gap-1.5 rounded-full border border-[#B3A36F]/70 bg-[#FAF9E8]/85 px-4 py-1.5 text-xs text-[#142B3E]">
+            <svg class="h-3.5 w-5 shrink-0 rounded-[2px] ring-1 ring-black/10" viewBox="0 0 36 24" aria-hidden="true">
+              <rect x="9" y="0" width="27" height="8" fill="#00732F" />
+              <rect x="9" y="8" width="27" height="8" fill="#FFFFFF" />
+              <rect x="9" y="16" width="27" height="8" fill="#000000" />
+              <rect x="0" y="0" width="9" height="24" fill="#FF0000" />
+            </svg>
+            <span class="font-bold tracking-[0.06em]">UAE</span>
+          </span>
+          <span class="h-px flex-1 bg-[#142B3E]/15" aria-hidden="true"></span>
+        </div>
+
+        <!-- UAE Developer Logo Grid -->
+        <div class="flex grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-8 gap-y-10 items-center justify-items-center py-4">
+            <img src="assets/developers/emaar.png" alt="Emaar" class="shrink-0 h-20 sm:h-24 w-auto max-w-[200px]" object-contain transition duration-300 hover:scale-105" />
+            <img src="assets/developers/damac.png" alt="DAMAC Properties" class="h-11 sm:h-12 w-auto max-w-[140px] object-contain transition duration-300 hover:scale-105" />
+            <img src="assets/developers/danube.png" alt="Danube" class="h-11 sm:h-12 w-auto max-w-[140px] object-contain transition duration-300 hover:scale-105" />
+            <img src="assets/developers/sobha.png" alt="Sobha Realty" class="shrink-0 h-16 sm:h-20 w-auto max-w-[160px] object-contain transition duration-300 hover:scale-105" />
+
+            </div>
       </div>
     </div>
   </section>
@@ -689,6 +824,39 @@
     const targetId = link.getAttribute('data-scroll') || (href.startsWith('#') ? href.slice(1) : 'top');
     showHome(targetId);
   });
+
+  function stepCarousel(id, direction) {
+        const track = document.getElementById(id);
+        if (!track) return;
+
+        const step = Math.max(240, Math.round(track.clientWidth * 0.75));
+        const maxScroll = track.scrollWidth - track.clientWidth;
+        const tolerance = 6;
+
+        const atEnd = direction > 0 && track.scrollLeft >= maxScroll - tolerance;
+        const atStart = direction < 0 && track.scrollLeft <= tolerance;
+
+        if (atEnd || atStart) {
+          const targetLeft = atEnd ? 0 : maxScroll;
+          const nudge = atEnd ? -18 : 18;
+
+          track.style.opacity = '0.2';
+          track.style.transform = `translateX(${nudge}px)`;
+
+          setTimeout(() => {
+            track.scrollTo({ left: targetLeft, behavior: 'auto' });
+            track.style.transform = `translateX(${-nudge}px)`;
+
+            requestAnimationFrame(() => {
+              track.style.opacity = '1';
+              track.style.transform = 'translateX(0)';
+            });
+          }, 160);
+          return;
+        }
+
+        track.scrollBy({ left: direction * step, behavior: 'smooth' });
+      }
 </script>
 
 </body>
